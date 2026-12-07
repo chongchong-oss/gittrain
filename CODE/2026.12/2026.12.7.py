@@ -26,33 +26,64 @@ from sklearn.metrics import r2_score
 
 
 #实现一元线性方程
-def true_fun(x):
-    return 1.5*x+0.2
-np.random.seed(0)
-n_sample=30
-x_train=np.sort(np.random.rand(n_sample))
-noise=np.random.randn(n_sample)*0.05
-y_train=true_fun(x_train)+noise
-def fit(X,Y):
-    x_mean=np.mean(X)
-    y_mean=np.mean(Y)
-    numerator=np.sum(
-        (X-x_mean)*(Y-y_mean)
-    )
-    denominator=np.sum(
-        (X-x_mean)**2
-    )
-    w = numerator / denominator
-    b = y_mean - w * x_mean
-    return w, b
-def predict(X, w, b):
-    return w * X + b
-w, b = fit(x_train, y_train)
-y_pred = predict(x_train, w, b)
-def mse(y_true, y_pred):
-    return np.mean((y_true - y_pred) ** 2)
-loss = mse(y_train, y_pred)
-print("均方误差 MSE:", loss)
+# def true_fun(x):
+#     return 1.5*x+0.2
+# np.random.seed(0)
+# n_sample=30
+# x_train=np.sort(np.random.rand(n_sample))
+# noise=np.random.randn(n_sample)*0.05
+# y_train=true_fun(x_train)+noise
+# def fit(X,Y):
+#     x_mean=np.mean(X)
+#     y_mean=np.mean(Y)
+#     numerator=np.sum(
+#         (X-x_mean)*(Y-y_mean)
+#     )
+#     denominator=np.sum(
+#         (X-x_mean)**2
+#     )
+#     w = numerator / denominator
+#     b = y_mean - w * x_mean
+#     return w, b
+# def predict(X, w, b):
+#     return w * X + b
+# w, b = fit(x_train, y_train)
+# y_pred = predict(x_train, w, b)
+# def mse(y_true, y_pred):
+#     return np.mean((y_true - y_pred) ** 2)
+# loss = mse(y_train, y_pred)
+# print("均方误差 MSE:", loss)
+
+
+
+
+
+#实现多元线性方程
+X = np.array([
+    [1, 2, 3, 6],
+    [2, 5, 8, 7],
+    [8, 2, 6, 4],
+])
+y=np.array([0.7,0.5,0.6])
+X=np.column_stack((X,np.ones(len(X))))
+def fit(X,y):
+    w=np.linalg.inv(X.T@X)@X.T@y
+    return w
+def predict(X,w):
+    return X@w
+w = fit(X, y)
+
+print("模型参数：", w)
+y_pred = predict(X, w)
+print("预测结果：", y_pred)
+
+
+
+
+
+
+
+
 
 #使用一元线性回归模型
 
@@ -87,3 +118,5 @@ print("均方误差 MSE:", loss)
 # print("均方误差 MSE：", mse)
 # print("平均绝对误差 MAE：", mae)
 # print("决定系数 R2：", r2)
+
+
