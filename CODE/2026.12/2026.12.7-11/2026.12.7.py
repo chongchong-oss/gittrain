@@ -59,23 +59,23 @@ from sklearn.metrics import r2_score
 
 
 #实现多元线性方程
-X = np.array([
-    [1, 2, 3, 6],
-    [2, 5, 8, 7],
-    [8, 2, 6, 4],
-])
-y=np.array([0.7,0.5,0.6])
-X=np.column_stack((X,np.ones(len(X))))
-def fit(X,y):
-    w=np.linalg.inv(X.T@X)@X.T@y
-    return w
-def predict(X,w):
-    return X@w
-w = fit(X, y)
+# X = np.array([
+#     [1, 2, 3, 6],
+#     [2, 5, 8, 7],
+#     [8, 2, 6, 4],
+# ])
+# y=np.array([0.7,0.5,0.6])
+# X=np.column_stack((X,np.ones(len(X))))
+# def fit(X,y):
+#     w=np.linalg.inv(X.T@X)@X.T@y
+#     return w
+# def predict(X,w):
+#     return X@w
+# w = fit(X, y)
 
-print("模型参数：", w)
-y_pred = predict(X, w)
-print("预测结果：", y_pred)
+# print("模型参数：", w)
+# y_pred = predict(X, w)
+# print("预测结果：", y_pred)
 
 
 
